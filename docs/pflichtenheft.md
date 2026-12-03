@@ -50,7 +50,8 @@ Der Status jeder Station in der Waschstation wird mittels Ampelsystem grafisch d
 
 ### 1.4 Abgrenzung (nicht Teil des Projekts)
 
-Es handelt sich um eine Softwaresymulation der Ablaufsteuerung. Auf Hardwarekomponenten wird bewusst nicht eingegangen und auch die Anbindung eines geeigneten Bezahlsystems ist nicht Gegenstand des Projekts.
+Es handelt sich um eine Softwaresymulation der Ablaufsteuerung des Waschparks. 
+Auf Hardwarekomponenten wird bewusst nicht eingegangen und auch die Anbindung eines geeigneten Bezahlsystems ist nicht Gegenstand des Projekts.
 
 ### 1.5 Annahmen und Klärungsbedarf
 
