@@ -145,16 +145,9 @@ Welche Klassen/Entitäten gibt es (Fahrzeug, Kunde, Programm, Station, Auftrag, 
 
 ### 6.1 Architektur / Modulübersicht
 
-Welche Module oder Klassen gibt es, wer ruft wen auf? Diagramm unter docs/img/ ablegen und hier einbinden, oder Mermaid verwenden.
+#### Klassendiagramm
 
-```mermaid
-classDiagram
-    class Fahrzeug
-    class Station
-    class Waschstrasse
-    Waschstrasse --> Station
-    Waschstrasse --> Fahrzeug
-```
+![Klassendiagramm](docs/img/Control_System_Carwash_Park_Anwendungsentwurf.drawio.png)
 
 ### 6.2 Zustandsdiagramm einer Station
 
