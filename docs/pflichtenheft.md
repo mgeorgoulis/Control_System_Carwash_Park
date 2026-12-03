@@ -27,13 +27,12 @@ Welche der Muss-Anforderungen 1–9 setzt du wie um?
 Die Fahrzeuge werden automatisiert weiterbewegt.
 5. Kundenverwaltung: Es wird eine Kundendatenbank im JSON-Format angelegt. Hier kann über das Kennzeichen, als eindeutiger Schlüssel auf sämtliche Kundendaten zugegriffen werden und diese können dort verwaltet werden. Für Stammkunden wird ein Preisrabatt von 10% auf ihr gewähltes Waschprogramm hinterlegt.
 6. Störungsmanagement: Fällt eine Station aus, wird dies erfasst und das System muss die betroffene Waschstraße anhalten. Vorgänge werden zu jeder Zeit erfasst und somit jedes Fahrzeug in der Waschstraße lokalisiert. Sollte die Störung nur kurzzeitig, weniger als 10 min betragen, wird die Taktung angehalten und nach Behebung an der selben Stelle fortgesetzt. Sollte die Störung langfristig , mehr als 10min andauern, dann werden die Fahrzeuge an die Ausfahrt transportiert, um sie dort manuell waschen zu können. Die Liste der nicht finalisierten Fahrzeuge wird erfasst und die Kunden erhalten eine Gutschrift von 100%.
-7. Verlauf und Undo: Die Waschvorgänge werden laufen protokolliert und erfasst. Dazu gehören, welche Station, welches Fahrzeug, zu welcher Zeit bearbeitet hat. Somit kann eine zeitliche Rückabwicklung und Nachverfolgbarkeit gewährleistet werden.
+7. Verlauf und Undo: Die Waschvorgänge werden laufen protokolliert und erfasst. Dazu gehören, welche       Station, welches Fahrzeug, zu welcher Zeit bearbeitet hat. Somit kann eine zeitliche Rückabwicklung und Nachverfolgbarkeit gewährleistet werden.
 8. Abrechnung und Statistik: 
 - Umsätze werden nach erfolgreichem Waschprogramm in Umsatzstatistiken erfasst. 
 - Waschvorgänge pro Station werden statistisch erfasst.
 - Erfolgreich verarbeitete Fahrzeuge pro Programm und Zeit werden erfasst.
 - Durchschnittliche Wartezeit wird berechnet in Zeitraum.
-
 Hierzu wird ein Tages-Bericht erstellt.
 9. Bedienung: Es wird über eine zentrale Weboberfläche die Anlage von Kundendaten erfolgen und auch die Auswahl von Waschprogrammen, sowie des Tagesberichts möglich sein.
 Der Status jeder Station in der Waschstation wird mittels Ampelsystem grafisch dargestellt.
