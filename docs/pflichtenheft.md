@@ -27,7 +27,7 @@ Welche der Muss-Anforderungen 1–9 setzt du wie um?
 Die Fahrzeuge werden automatisiert weiterbewegt.
 5. Kundenverwaltung: Es wird eine Kundendatenbank im JSON-Format angelegt. Hier kann über das Kennzeichen, als eindeutiger Schlüssel auf sämtliche Kundendaten zugegriffen werden und diese können dort verwaltet werden. Für Stammkunden wird ein Preisrabatt von 10% auf ihr gewähltes Waschprogramm hinterlegt.
 6. Störungsmanagement: Fällt eine Station aus, wird dies erfasst und das System muss die betroffene Waschstraße anhalten. Vorgänge werden zu jeder Zeit erfasst und somit jedes Fahrzeug in der Waschstraße lokalisiert. Sollte die Störung nur kurzzeitig, weniger als 10 min betragen, wird die Taktung angehalten und nach Behebung an der selben Stelle fortgesetzt. Sollte die Störung langfristig , mehr als 10min andauern, dann werden die Fahrzeuge an die Ausfahrt transportiert, um sie dort manuell waschen zu können. Die Liste der nicht finalisierten Fahrzeuge wird erfasst und die Kunden erhalten eine Gutschrift von 100%.
-7. Verlauf und Undo: Die Waschvorgänge werden laufen protokolliert und erfasst. Dazu gehören, welche       Station, welches Fahrzeug, zu welcher Zeit bearbeitet hat. Somit kann eine zeitliche Rückabwicklung und Nachverfolgbarkeit gewährleistet werden.
+7. Verlauf und Undo: Die Waschvorgänge werden laufen protokolliert und erfasst in einer Bearbeitungsschlange. Dazu gehören, welche Station, welches Fahrzeug, zu welcher Zeit bearbeitet hat. Somit kann eine zeitliche Rückabwicklung und Nachverfolgbarkeit gewährleistet werden.
 8. Abrechnung und Statistik: 
 - Umsätze werden nach erfolgreichem Waschprogramm in Umsatzstatistiken erfasst. 
 - Waschvorgänge pro Station werden statistisch erfasst.
@@ -55,11 +55,11 @@ Auf Hardwarekomponenten wird bewusst nicht eingegangen und auch die Anbindung ei
 
 ### 1.5 Annahmen und Klärungsbedarf
 
-Wo ist das Lastenheft unklar? Welche Annahme triffst du? (z. B. Dauer eines Takts, Rabatthöhe, Anzahl Fahrzeuge in der Anlage)
-
 | Nr. | Unklarheit im Lastenheft     | Getroffene Annahme |
 |-----|--------------------------    |--------------------|
 | A1  | Höhe des Stammkundenrabatts  |   10%              |
+| A2  | Hat Kunde u.U. mehrere Fahrzeuge registriert | Ja |
+| A2  | Was passiert bei Abbruch durch Störung | 100% Rabatt/Gutschrift |
 
 ## 2. Funktionale Anforderungen
 
@@ -67,11 +67,36 @@ Wo ist das Lastenheft unklar? Welche Annahme triffst du? (z. B. Dauer eines Takt
 
 | ID     | Anforderung | Bezug Lastenheft | Priorität (Muss/Kann) |
 |--------|-------------|------------------|-----------------------|
-| PF-001 |             | 3.3 Nr. 1        | Muss                  |
-| PF-002 |             |                  |                       |
-| PF-003 |             |                  |                       |
+| PF-001 | Kunde in Kundenstamm {JSON} anlegbar  |  3.3.5 | Muss  |
+| PF-002 | Warteschlange nimmt Fahrzeuge in korrekter Reihenfolge an. |  3.3.1 |    Muss |
+| PF-003 | FiFo wird eingehalten bei Verarbeitung            | 3.3.1 |  Muss |
+| PF-004 | Kunden in Premiumwarteschlange erhalten Vortritt | 3.3.1 | Muss |
+| PF-005 |      |       |
+| PF-006 |      |       |
+| PF-007 |      |       |
+| PF-008 |      |       |
+| PF-009 |      |       |
+| PF-010 |      |       |
+| PF-011 |      |       |
+| PF-013 |      |       |
+| PF-014 |      |       |
+| PF-015 |      |       |
+| PF-016 |      |       |
+| PF-017 |      |       |
+| PF-018 |      |       |
+| PF-019 |      |       |
+| PF-020 |      |       |
+| PF-021 |      |       |
+| PF-022 |      |       |
+| PF-023 |      |       |
+| PF-024 |      |       |
+| PF-025 |      |       |
+| PF-026 |      |       |
+| PF-027 |      |       |
+| PF-028 |      |       |
+| PF-029 |      |       |
+| PF-030 |      |       |
 
-> Richtwert: 20–35 Anforderungen. Decke alle Muss-Punkte 1–9 ab.
 
 ## 3. Nicht-funktionale Anforderungen
 
@@ -87,11 +112,11 @@ Wo ist das Lastenheft unklar? Welche Annahme triffst du? (z. B. Dauer eines Takt
 
 | Punkt                      | Entscheidung | Begründung |
 |----------------------------|--------------|------------|
-| Programmiersprache         | C# & Blazor  |            |
-| Version / Laufzeitumgebung |              |            |
-| Entwicklungsumgebung       | VS Code      |            |
-| Bibliotheken / Frameworks  | .NET 10      |            |
-| Versionsverwaltung         | Git / GitHub |            |
+| Programmiersprache         | C# & Blazor  | Logik & Frontend           |
+| Version / Laufzeitumgebung |.NET 10 / C# 14             | aktuelle Sprachversion           |
+| Entwicklungsumgebung       | VS Code      | Bevorzugt / Hohe Kompatibilität / Gutes Debugging           |
+| Bibliotheken / Frameworks  | .NET 10 / ASP.NET Core / Blazor      |     Anwendungsframework       |
+| Versionsverwaltung         | Git / GitHub | Quellcodeverwaltung und Versionskontrolle           |
 | Testframework (optional)   |              |            |
 
 ## 5. Datenstrukturen
