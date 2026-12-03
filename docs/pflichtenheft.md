@@ -1,8 +1,8 @@
-# Pflichtenheft: Steuerungssystem Waschstraße
+# Pflichtenheft: Control_System_Carwash_Park
 
 |          |                                                             |
 |----------|-------------------------------------------------------------|
-| Projekt  | Steuerungssystem Autowaschstraße (Waschpark Nordlicht GmbH) |
+| Projekt  | Control_System_Carwash_Park (Waschpark Nordlicht GmbH)      |
 | Autor/in | Michael Georgoulis                                          |
 | Version  | 0.1                                                         |
 | Datum    | 03.12.2026                                                  |
