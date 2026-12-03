@@ -147,7 +147,7 @@ Welche Klassen/Entitäten gibt es (Fahrzeug, Kunde, Programm, Station, Auftrag, 
 
 #### Klassendiagramm
 
-![Klassendiagramm](docs/img/Control_System_Carwash_Park_Anwendungsentwurf.drawio.png)
+![Klassendiagramm](img/Control_System_Carwash_Park_Anwendungsentwurf.drawio.png)
 
 ### 6.2 Zustandsdiagramm einer Station
 
