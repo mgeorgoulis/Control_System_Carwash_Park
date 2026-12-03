@@ -164,19 +164,23 @@ stateDiagram-v2
 
 ### 6.3 Ablauf eines Takts
 
-Schrittfolge in Stichpunkten oder als Ablaufdiagramm. In welcher Reihenfolge werden Stationen bearbeitet (von hinten nach vorn?) und warum?
+
 
 ### 6.4 Störungsverhalten
 
-Was passiert mit dem Fahrzeug in der gestörten Station? Läuft die Anlage weiter oder hält sie an? Begründung.
+Wenn es zu Störungen in einer Station der Anlage kommt, werden alle vorgelagerteten Stationen ebenfalls auf Störung gesetzt und der Betrieb angehalten. Die nachrangigen Stationen laufen weiter, bis die Fahrzeuge die Anlage verlassen.
+Bis zu einem Zeitraum von 10min bleiben die Fahrzeuge, wo sie sich gerade befinden und der Betrieb bis zum gestörten Modul wird pausiert. Die Behebung der Störung wird versucht. 
+Sollte die Störung innerhalb der 10 min ab Auftreten beseitigt werden können, läuft der Betrieb anschließend wieder mit neugestarteten Stationen weiter. Bei einer Stördauer > 10min werden alle Fahrzeuge an das Ende der Anlage befördert. Dort werden sie manuell in einen fahrtüchtigen Zustand versetzt. Es werden für alle Fahrzeuge, die keinen störungsfreien Durchlauf erfahren haben der volle Kaufpreis (100% Rabatt) erstattet. Dies schlägt sich im finanziellen Tagesbericht nieder.
 
 ### 6.5 Bedienkonzept
 
-Menüpunkte bzw. Kommandos mit kurzer Beschreibung.
-
 | Nr. | Menüpunkt / Kommando | Wirkung |
 |-----|----------------------|---------|
-| 1   |                      |         |
+| 1   | Kunde anlegen        | Kunde wird in Kundenstamm aufgenommen.   |
+| 2   | Fahrzeug anlegen    | Fahrzeug wird in Fahrzeugstamm aufgenommen. | 
+| 3   | Waschprogramm wählen | Kunde/Fahrzeug wird in die entsprechende Warteschlange mit dem gewählten Programm eingereiht und Rechnung wird erstellt. |
+| 4   | Tagesbericht ausgeben | Tagesbericht wird erstellt. |
+
 
 ## 7. Testkonzept
 
@@ -207,7 +211,10 @@ Menüpunkte bzw. Kommandos mit kurzer Beschreibung.
 
 ## 9. KI-Nutzung (Planung)
 
-Welche KI-Tools willst du wofür einsetzen? Wofür bewusst nicht? Wie stellst du sicher, dass du den Code verstehst?
+Als KI-Tool wird hauptsächlich ChatGPT-6 zum Einsatz kommen. Das Sprachmodell von OpenAi steht als Sparringspartner für den Austausch von Ideen und die Hilfe bei Syntax-Findung und Debugging zur Seite, um das Projekt in einem angemessenen Zeitplan fertigzustellen. 
+Hierbei geht es um Frage und Antwort - Themen die der Recherche und dem zügigen Lernfortschritt dienen und hilft verschiedene Varianten und Szenarien zu testen. 
+Besonders in der Diskussion mit der Maschine zeigt sich häufig, ob ich das Thema verstanden habe. Codevorschläge werden gelesen, detaillierte Fragen gestellt und immer nur die Teile übernommen, bei denen ich verstehe worum es geht. 
+Bei der Konzeption und der Architektur treffe ich eigene Entscheidungen, die ich vor der Umsetzung validieren lasse.
 
 ## 10. Änderungsprotokoll (wird in der Umsetzung gepflegt)
 
